@@ -73,8 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final ordersJson = _orders.map((order) => jsonEncode(order.toJson())).toList();
     await prefs.setStringList('orders', ordersJson);
   }
-
-  // 🔹 Показать диалог создания нового заказа
+  
   Future<void> _showNewOrderDialog() async {
     final controller = TextEditingController();
     await showDialog(
@@ -125,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   }
 
-  // 🔹 Создать новый заказ
+  // Создать новый заказ
   Future<void> _createOrder(String orderNumber) async {
 
     final newOrder = Order(
@@ -155,7 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // 🔹 Обновить заказ в списке
+  // Обновить заказ в списке
   void _updateOrderInList(Order updatedOrder) {
     final index = _orders.indexWhere((o) => o.id == updatedOrder.id);
     if (index != -1) {
@@ -208,7 +207,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // 🔹 Удалить заказ и его фотографии
     Future<void> _deleteOrder(Order order) async {
     try {
       // 1. Удаляем папку с фото и заметками через сервис
@@ -242,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // 🔹 Открыть существующий заказ (без диалога)
+  // Открыть существующий заказ (без диалога)
   void _openExistingOrder(Order order) {
     Navigator.push(
       context,
@@ -340,7 +338,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
 
 Future<void> _exportOrderAsZip(String orderNumber) async {
-  // 1. Показываем индикатор
   showDialog(
     context: context,
     barrierDismissible: false,
@@ -372,7 +369,6 @@ Future<void> _exportOrderAsZip(String orderNumber) async {
       return;
     }
 
-    // Собираем список всех файлов
     final files = await parentDir.list(recursive: true).toList();
     final filePaths = files.whereType<File>().map((f) => f.path).toList();
 
@@ -386,23 +382,19 @@ Future<void> _exportOrderAsZip(String orderNumber) async {
       return;
     }
 
-    // Получаем путь к временной папке (нужен для isolate)
     final tempDir = await getTemporaryDirectory();
 
-    // 2. ⚡ Запускаем архивацию в отдельном потоке!
+    // архивация в отдельном потоке!
     final zipPath = await Isolate.run(() => _buildZipArchive({
       'orderNumber': orderNumber,
       'filePaths': filePaths,
       'tempDirPath': tempDir.path,
     }));
 
-    // 3. Закрываем индикатор
     if (mounted) Navigator.pop(context);
 
-    // 4. Отправляем файл
     await Share.shareXFiles([XFile(zipPath)]);
 
-    // 5. Удаляем временный ZIP
     await File(zipPath).delete();
 
   } catch (e) {
