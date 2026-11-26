@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:folder_foto/widgets/zoomable_image.dart';
 
 class Transformer extends StatefulWidget {
   const Transformer({super.key});

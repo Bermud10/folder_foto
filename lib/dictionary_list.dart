@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:folder_foto/amperage.dart';
-import 'package:folder_foto/anks3m.dart';
+import 'package:folder_foto/dictionary_page/amperage.dart';
+import 'package:folder_foto/dictionary_page/anks3m.dart';
 import 'package:folder_foto/component_check/component_navigator.dart';
-import 'package:folder_foto/di8_ro4_info.dart';
-import 'package:folder_foto/directory.dart';
+import 'package:folder_foto/dictionary_page/di8_ro4_info.dart';
+import 'package:folder_foto/dictionary_page/directory.dart';
+import 'package:folder_foto/dictionary_page/skipetr.dart';
 import 'package:folder_foto/rectifier/rectifier_info.dart';
-import 'package:folder_foto/usc_info.dart';
+import 'package:folder_foto/dictionary_page/usc_info.dart';
 import 'package:folder_foto/widgets/custom_button.dart';
 
 class DictionaryList extends StatefulWidget {
@@ -42,6 +43,8 @@ class DictionaryListState extends State<DictionaryList> {
             CustomButton(label: 'Проверка компонентов', icon: Icons.perm_data_setting_rounded, target: ComponentNavigator()),
             const SizedBox(height: 12),
             CustomButton(label: 'ЭНКС 3М', icon: Icons.bento, target: Anks3m()),
+            const SizedBox(height: 12),
+            CustomButton(label: 'Скипетр', icon: Icons.picture_in_picture_outlined, target: Skipetr() ),
           ],
           
         ),
