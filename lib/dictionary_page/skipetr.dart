@@ -10,10 +10,23 @@ class Skipetr extends StatefulWidget {
 
 class SkipetrState extends State<Skipetr> {
 
-  String settings = """Для настройки скипетра в первую очередь неообходимо установить на нем правильный:
+  String setRS = """Для настройки скипетра в первую очередь необходимо установить на нем правильный:
   адрес устройства, четность и скорость передачи данных.
   Для этого необходимо нажать кнопку меню, ввести пароль (все 0), в настройках перейти в раздел интерфейсы и выбрать RS485.
   В этом разделе установить скорость и адрес в соответствии с прошивкой панели, четность чаше всего "нет"
+  """;
+
+  String setOutLine = """Для настройки отходящих линий необходимо зайти в "Конфигурация СКИ",
+   перейти в раздел "Определение ТТ". В первую очередь запускаем проверку всех "ТТ", после того, как она окончена
+   нажимаем "Запомнить подключенные тт".
+  """;
+
+  String setTMost = """Для включения Т-моста необходимо в перейти в раздел "Другое" в главном меню, открыть раздел "опции",
+   выбрать "Т-мост".
+  """;
+
+  String skipAB = """Для настройки Скипетра АБ необходимо нажать кнопку "М", ввести пароль (Все 0), перейти в раздел "Интефейсы" 
+  выбрать "RS485", поставить адрес скорость и четность в соответствии с прошивкой панели.
   """;
 
 
@@ -31,44 +44,12 @@ Widget getLable(String lable){
   );
 }
 
- Widget _buildCollapsibleText(String title, String text) {
-  return Theme(
-    data: Theme.of(context).copyWith(
-      dividerColor: Colors.transparent,
-    ),
-    child: ExpansionTile(
-      expandedCrossAxisAlignment: CrossAxisAlignment.start,
-      title: Text(
-        title,
-        style: styleLable,
-        textAlign: TextAlign.center,
-      ),
-      trailing: const Icon(Icons.expand_more, size: 28),
-      collapsedShape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: Colors.grey, width: 1),
-      ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: Colors.grey, width: 1),
-      ),
-      clipBehavior: Clip.antiAlias,
-      childrenPadding: EdgeInsets.zero,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          child: Text(text),
-        ),
-      ],
-    ),
-  );
-}
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Плата USC'),
+        title: const Text('Скипетр'),
         backgroundColor: Theme.of(context).colorScheme.primary,
       ),
       body: Padding(
@@ -81,9 +62,18 @@ Widget getLable(String lable){
               "Настройки Скипетра",
                style:styleLable
               ),
-              SizedBox(height: 20),
-              Text(settings)
-              //_buildCollapsibleText("Инвертор", invertor),
+              getLable("Настройка RS"),
+              SizedBox(height: 8),
+              Text(setRS),
+              getLable("Настройка отходящих линий"),
+              SizedBox(height: 8),
+              Text(setOutLine),
+              getLable("Настройка Т-моста"),
+              SizedBox(height: 8),
+              Text(setTMost),
+              getLable("Настройка скипетра АБ"),
+              SizedBox(height: 8),
+              Text(skipAB),
             ]
           ),
         ),
